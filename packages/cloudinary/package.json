@@ -1,0 +1,55 @@
+{
+	"name": "@gune/storage-cloudinary",
+	"version": "0.1.0",
+	"description": "Cloudinary storage strategy with transformations",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"import": "./dist/index.js",
+			"types": "./dist/index.d.ts"
+		}
+	},
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"scripts": {
+		"build": "tsc",
+		"dev": "tsc --watch",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"clean": "rm -rf dist *.tsbuildinfo",
+		"lint": "eslint src --ext .ts"
+	},
+	"keywords": [
+		"storage",
+		"cloudinary",
+		"upload",
+		"image",
+		"video",
+		"transformation"
+	],
+	"author": "BUDDGUN92",
+	"license": "MIT",
+	"dependencies": {
+		"@gune/storage-core": "^0.1.0"
+	},
+	"devDependencies": {
+		"@types/node": "^20.11.5",
+		"cloudinary": "^2.0.0",
+		"typescript": "^5.3.3",
+		"vitest": "^1.2.2"
+	},
+	"peerDependencies": {
+		"@gune/storage-core": "^0.1.0",
+		"cloudinary": "^2.0.0"
+	},
+	"engines": {
+		"node": ">=18.0.0"
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}

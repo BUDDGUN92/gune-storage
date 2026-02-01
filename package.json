@@ -1,0 +1,50 @@
+{
+	"name": "@gune/storage",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Universal storage abstraction with pluggable strategies for Node.js",
+	"workspaces": [
+		"packages/*"
+	],
+	"scripts": {
+		"build": "turbo run build",
+		"dev": "turbo run dev",
+		"test": "turbo run test",
+		"lint": "turbo run lint",
+		"clean": "turbo run clean && rm -rf node_modules",
+		"changeset": "changeset",
+		"version-packages": "changeset version",
+		"release": "turbo run build --filter=!./examples/* && changeset publish"
+	},
+	"devDependencies": {
+		"@changesets/cli": "^2.27.1",
+		"@types/node": "^25.2.0",
+		"turbo": "^1.12.4",
+		"typescript": "^5.3.3",
+		"vitest": "^1.2.2"
+	},
+	"engines": {
+		"node": ">=18.0.0",
+		"npm": ">=9.0.0"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/BUDDGUN92/gune-storage"
+	},
+	"keywords": [
+		"storage",
+		"s3",
+		"cloudinary",
+		"upload",
+		"file-storage",
+		"nestjs",
+		"typescript",
+		"aws-s3",
+		"cloud-storage"
+	],
+	"author": "BUDDGUN92",
+	"license": "MIT",
+	"dependencies": {
+		"@nestjs/platform-express": "^11.1.12"
+	}
+}
