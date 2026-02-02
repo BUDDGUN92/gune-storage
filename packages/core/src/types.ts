@@ -161,6 +161,134 @@ export interface StorageLogger {
 }
 
 /**
+ * Retry configuration specific to part uploads
+ */
+export interface PartRetryConfig extends RetryConfig {
+	/** Maximum number of retry attempts (default: 5) */
+	maxAttempts?: number;
+	/** Initial delay in milliseconds (default: 500) */
+	initialDelay?: number;
+	/** Maximum delay in milliseconds (default: 5000) */
+	maxDelay?: number;
+}
+
+/**
+ * Retry configuration for S3 verification operations
+ */
+export interface VerificationRetryConfig extends RetryConfig {
+	/** Maximum number of retry attempts (default: 3) */
+	maxAttempts?: number;
+	/** Initial delay in milliseconds (default: 2000) */
+	initialDelay?: number;
+}
+
+/**
+ * Graceful shutdown strategy
+ */
+export type ShutdownStrategy = "wait" | "abort" | "detach";
+
+/**
+ * Session event types for monitoring
+ */
+export type SessionEventType =
+	| "initiated"
+	| "part_uploaded"
+	| "part_failed"
+	| "progress_updated"
+	| "completed"
+	| "aborted"
+	| "throttled"
+	| "backpressure"
+	| "shutdown"
+	| "resumed"
+	| "verification_cached"
+	| "verification_partial";
+
+/**
+ * Session event data
+ */
+export interface SessionEvent {
+	/** Event type */
+	type: SessionEventType;
+	/** Session ID */
+	sessionId: string;
+	/** Event timestamp */
+	timestamp: Date;
+	/** Event-specific data */
+	data?: Record<string, unknown>;
+}
+
+/**
+ * Options for resumable uploads
+ */
+export interface ResumableUploadOptions extends UploadOptions {
+	/** Chunk/part size in bytes */
+	chunkSize?: number;
+	/** Existing session ID to resume */
+	sessionId?: string;
+	/** Automatically optimize part size */
+	autoOptimizePartSize?: boolean;
+	/** Maximum bytes per second (bandwidth throttling) */
+	maxBytesPerSecond?: number;
+	/** Verify checksums (e.g., SHA256) */
+	verifyChecksums?: boolean;
+	/** Part-specific retry configuration */
+	partRetry?: PartRetryConfig;
+	/** Maximum buffered chunks for backpressure */
+	maxBufferedChunks?: number;
+	/** Shutdown strategy */
+	shutdownStrategy?: ShutdownStrategy;
+	/** Verification cache TTL in seconds */
+	verificationCacheTtl?: number;
+	/** Verification retry configuration */
+	verificationRetry?: VerificationRetryConfig;
+	/** Session event callback */
+	onSessionEvent?: (event: SessionEvent) => void | Promise<void>;
+}
+
+/**
+ * Options for uploading individual parts
+ */
+export interface PartUploadOptions {
+	/** Part number (1-indexed) */
+	partNumber: number;
+	/** Progress callback */
+	onProgress?: (progress: UploadProgress) => void;
+}
+
+/**
+ * Result from uploading a part
+ */
+export interface PartUploadResult {
+	/** Part number */
+	partNumber: number;
+	/** ETag from storage provider */
+	etag: string;
+	/** Size of the part */
+	size: number;
+	/** Optional checksum */
+	checksum?: string;
+}
+
+/**
+ * Options for completing resumable upload
+ */
+export interface CompleteUploadOptions {
+	/** Verify all parts before completing */
+	verifyParts?: boolean;
+}
+
+/**
+ * Options for graceful shutdown
+ */
+export interface GracefulShutdownOptions {
+	/** Timeout in milliseconds to wait for in-flight parts */
+	timeout?: number;
+	/** Override shutdown strategy */
+	strategy?: ShutdownStrategy;
+}
+
+/**
  * Abstract storage strategy interface
  * @template TConfig - Strategy-specific configuration type
  */
@@ -245,6 +373,70 @@ export abstract class StorageStrategy<TConfig extends BaseStorageConfig = BaseSt
 	 */
 	async getMetadata(_key: string): Promise<Record<string, unknown>> {
 		throw new Error(`Getting metadata is not supported by ${this.name} strategy`);
+	}
+
+	/**
+	 * Initiate a resumable upload
+	 * @throws {UnsupportedOperationError} If not supported by the strategy
+	 */
+	async initiateResumableUpload(_file: FilePayload, _options?: ResumableUploadOptions): Promise<any> {
+		throw new Error(`Resumable uploads are not supported by ${this.name} strategy`);
+	}
+
+	/**
+	 * Upload a single part of a resumable upload
+	 * @throws {UnsupportedOperationError} If not supported by the strategy
+	 */
+	async uploadPart(_sessionId: string, _data: Buffer | Readable, _options?: PartUploadOptions): Promise<PartUploadResult> {
+		throw new Error(`Resumable uploads are not supported by ${this.name} strategy`);
+	}
+
+	/**
+	 * Complete a resumable upload
+	 * @throws {UnsupportedOperationError} If not supported by the strategy
+	 */
+	async completeResumableUpload(_sessionId: string, _options?: CompleteUploadOptions): Promise<UploadResponse> {
+		throw new Error(`Resumable uploads are not supported by ${this.name} strategy`);
+	}
+
+	/**
+	 * Abort a resumable upload
+	 * @throws {UnsupportedOperationError} If not supported by the strategy
+	 */
+	async abortResumableUpload(_sessionId: string): Promise<void> {
+		throw new Error(`Resumable uploads are not supported by ${this.name} strategy`);
+	}
+
+	/**
+	 * Get a resumable upload session
+	 * @throws {UnsupportedOperationError} If not supported by the strategy
+	 */
+	async getUploadSession(_sessionId: string): Promise<any> {
+		throw new Error(`Resumable uploads are not supported by ${this.name} strategy`);
+	}
+
+	/**
+	 * List uploaded parts of a resumable upload
+	 * @throws {UnsupportedOperationError} If not supported by the strategy
+	 */
+	async listUploadedParts(_sessionId: string): Promise<PartUploadResult[]> {
+		throw new Error(`Resumable uploads are not supported by ${this.name} strategy`);
+	}
+
+	/**
+	 * Retry failed parts of a resumable upload
+	 * @throws {UnsupportedOperationError} If not supported by the strategy
+	 */
+	async retryFailedParts(_sessionId: string): Promise<void> {
+		throw new Error(`Resumable uploads are not supported by ${this.name} strategy`);
+	}
+
+	/**
+	 * Gracefully shutdown ongoing uploads
+	 * @throws {UnsupportedOperationError} If not supported by the strategy
+	 */
+	async gracefulShutdown(_options?: GracefulShutdownOptions): Promise<void> {
+		throw new Error(`Graceful shutdown is not supported by ${this.name} strategy`);
 	}
 
 	/**

@@ -15,3 +15,6 @@ export * from "./factory.js";
 
 // Base Strategy
 export * from "./base-strategy.js";
+
+// Session Store
+export * from "./session-store/index.js";

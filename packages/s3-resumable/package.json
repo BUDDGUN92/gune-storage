@@ -1,0 +1,54 @@
+{
+	"name": "@gune/storage-s3-resumable",
+	"version": "0.1.0",
+	"description": "Resumable S3 upload strategy with Redis session persistence for @gune/storage",
+	"keywords": [
+		"storage",
+		"s3",
+		"aws",
+		"resumable",
+		"upload",
+		"multipart",
+		"redis",
+		"nestjs"
+	],
+	"author": "",
+	"license": "MIT",
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"scripts": {
+		"build": "tsc",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"lint": "eslint src",
+		"clean": "rm -rf dist"
+	},
+	"peerDependencies": {
+		"@aws-sdk/client-s3": "^3.600.0",
+		"@aws-sdk/lib-storage": "^3.600.0",
+		"@gune/storage-core": "^0.1.0",
+		"@gune/storage-s3": "^0.1.0",
+		"redis": "^4.0.0"
+	},
+	"devDependencies": {
+		"@types/node": "^20.0.0",
+		"typescript": "^5.3.0",
+		"vitest": "^1.0.0"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/BUDDGUN92/gune-storage.git",
+		"directory": "packages/s3-resumable"
+	}
+}
