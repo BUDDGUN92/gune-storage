@@ -52,7 +52,7 @@ export async function calculateStreamSize(stream: Readable): Promise<number> {
 			size += chunk.length;
 		});
 
-		stream.on("end", () => resolve(size));
+		stream.on("end", () => { resolve(size); });
 		stream.on("error", reject);
 	});
 }
@@ -131,7 +131,7 @@ export function parseContentRange(header: string): {
 	end: number;
 	total: number;
 } | null {
-	const match = header.match(/bytes (\d+)-(\d+)\/(\d+)/);
+	const match = /bytes (\d+)-(\d+)\/(\d+)/.exec(header);
 
 	if (!match) {
 		return null;

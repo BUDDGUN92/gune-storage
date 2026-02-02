@@ -52,7 +52,7 @@ export async function withRetry<T>(fn: () => Promise<T>, config: RetryConfig = {
 /**
  * Check if an error should be retried
  */
-function shouldRetry(error: unknown, customPatterns: Array<string | RegExp>): boolean {
+function shouldRetry(error: unknown, customPatterns: (string | RegExp)[]): boolean {
 	// Check built-in retryable errors
 	if (isRetryableError(error)) {
 		return true;

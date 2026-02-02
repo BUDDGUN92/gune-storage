@@ -112,12 +112,12 @@ export interface ListOptions {
  */
 export interface ListResult {
 	/** Array of file keys */
-	files: Array<{
+	files: {
 		key: string;
 		size: number;
 		lastModified: Date;
 		contentType?: string;
-	}>;
+	}[];
 	/** Continuation token for next page */
 	continuationToken?: string;
 	/** Whether there are more results */
@@ -137,7 +137,7 @@ export interface RetryConfig {
 	/** Backoff multiplier */
 	backoffMultiplier?: number;
 	/** Whether to retry on specific errors */
-	retryableErrors?: Array<string | RegExp>;
+	retryableErrors?: (string | RegExp)[];
 }
 
 /**
